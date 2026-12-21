@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230a0a0a%27/%3E%3Ctext x=%2716%27 y=%2722.5%27 font-family=%27Helvetica,Arial%27 font-size=%2718%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EJ%3C/text%3E%3C/svg%3E">
 <title>Jan Österreicher – Personal Training Wien 1010</title>
 <meta name="claude:search" content="Entwurf einer Portfolio-Webseite für einen Personal Trainer in Wien. Zeigt Leistungen wie Kraftaufbau, Fitness und Ernährungscoaching, einen Über-mich-Bereich, Preise und ein Anfrageformular für ein Probetraining. Wechselnd helle und dunkle Abschnitte mit dünner Schrift, ähnlich einer Studio-Landingpage.">
 <meta name="description" content="Personal Training im 1. Bezirk in Wien. Kraftaufbau, Fitness und Ernährungscoaching mit Jan Österreicher, BSc Sportwissenschaften.">
@@ -148,6 +149,18 @@
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   form .btn{justify-self:start;margin-top:10px}
 
+
+  /* Impressum / Datenschutz */
+  dialog.legal{max-width:560px;width:calc(100% - 32px);border:0;border-radius:16px;padding:32px;background:#141414;color:#f4f2ee;font-family:"Inter",system-ui,sans-serif;font-size:14px;line-height:1.6}
+  dialog.legal{margin:auto;max-height:85vh;overflow:auto}
+  dialog.legal form{all:unset;display:block}
+  dialog.legal::backdrop{background:rgba(0,0,0,.7)}
+  dialog.legal h3{font-family:"Inter Tight",system-ui,sans-serif;font-size:22px;font-weight:600;text-transform:none;letter-spacing:-.01em;margin:0 0 14px}
+  dialog.legal h4{font-size:13px;margin:18px 0 4px;color:rgba(244,242,238,.6);font-weight:500}
+  dialog.legal p{margin:0;color:rgba(244,242,238,.85)}
+  dialog.legal button{margin-top:24px;font:inherit;font-size:14px;border:1px solid rgba(255,255,255,.3);background:none;color:inherit;border-radius:999px;padding:10px 20px;cursor:pointer}
+  .wa-link{display:inline-block;margin-top:10px;font-size:14px;text-decoration:underline;text-underline-offset:3px;opacity:.75}
+  .wa-link:hover{opacity:1}
   footer{padding:28px 0 36px;font-size:13px;color:var(--muted-d);border-top:1px solid var(--line-d)}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   footer nav{display:flex;gap:20px} footer a:hover{color:#fff}
@@ -307,7 +320,7 @@
           <h2>Hi, ich<br>bin Jan</h2>
           <p><strong>Ich bin 23, habe meinen Bachelor in Sportwissenschaften gemacht und arbeite als Personal Trainer im 1. Bezirk.</strong></p>
           <p>Mein Fokus: Menschen stärker, fitter und selbstbewusster machen, mit Training, das auf Wissen basiert und trotzdem Spaß macht.</p>
-          <p>[Platz für deine eigene Geschichte: Warum du Trainer geworden bist, welcher Sport dich geprägt hat, mit wem du am liebsten arbeitest.]</p>
+          <p>Ob du gerade erst anfängst oder schon lange trainierst: Wichtig ist mir, dass du verstehst, warum du etwas machst, und dass dein Training in deinen Alltag passt.</p>
         </div>
         <a href="#kontakt" class="btn" style="align-self:flex-start">Kennenlernen</a>
       </div>
@@ -403,7 +416,7 @@
         <a href="#kontakt" class="btn">Anfragen</a>
       </div>
     </div>
-    <p class="p-note">Alle Preise inkl. USt. Duo-Training (2 Personen) auf Anfrage. [Beispielpreise, bitte anpassen.]</p>
+    <p class="p-note">Alle Preise sind Endpreise. Duo-Training (2 Personen) auf Anfrage.</p>
   </div>
 </section>
 
@@ -415,9 +428,9 @@
       <p class="lead">Schreib mir für ein kostenloses Probetraining. Ich melde mich innerhalb von 24 Stunden.</p>
       <div class="c-list">
         <a href="https://maps.google.com/?q=Wollzeile+24,+1010+Wien" target="_blank" rel="noopener"><span>Studio</span>Wollzeile 24, 1010 Wien</a>
-        <a href="tel:+436508550313"><span>Telefon / WhatsApp</span>+43 650 855 0313</a>
+        <a href="tel:+436508550313"><span>Telefon</span>+43 650 855 0313</a>
+        <a href="https://wa.me/436508550313" target="_blank" rel="noopener"><span>WhatsApp</span>Nachricht schreiben ↗</a>
         <a href="mailto:jan.oesterreicher@gmail.com"><span>E-Mail</span>jan.oesterreicher@gmail.com</a>
-        <a href="https://instagram.com/" target="_blank" rel="noopener"><span>Instagram</span>@jan.training</a>
       </div>
     </div>
     <form id="anfrage" class="reveal">
@@ -426,7 +439,7 @@
         <label>Name<input name="name" required autocomplete="name"></label>
         <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
       </div>
-      <label>E-Mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>E-Mail<input name="email" type="email" autocomplete="email"></label>
       <div class="row2">
         <label>Dein Ziel
           <select name="ziel"><option>Kraftaufbau</option><option>Fitter &amp; gesünder werden</option><option>Abnehmen / Ernährung</option><option>Beweglichkeit / Rücken</option><option>Weiß ich noch nicht</option></select>
@@ -436,7 +449,10 @@
         </label>
       </div>
       <label>Nachricht (optional)<textarea name="msg" placeholder="Erzähl mir kurz, wo du gerade stehst."></textarea></label>
-      <button type="submit" class="btn">Anfrage senden</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button type="submit" class="btn" data-via="wa" style="margin:0">Per WhatsApp senden</button>
+        <button type="submit" class="btn btn-ghost" data-via="mail" style="margin:0">Per E-Mail</button>
+      </div>
     </form>
   </div>
 </section>
@@ -445,7 +461,7 @@
 <footer class="dark">
   <div class="wrap">
     <span>© 2026 Jan Österreicher · Personal Training Wien</span>
-    <nav><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#top">Nach oben ↑</a></nav>
+    <nav><a href="#impressum" data-dialog="impressum">Impressum</a><a href="#datenschutz" data-dialog="datenschutz">Datenschutz</a><a href="#top">Nach oben ↑</a></nav>
   </div>
 </footer>
 
@@ -458,13 +474,46 @@
   document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () =>
     row.scrollBy({ left: b.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' })));
 
-  // MVP: Anfrage öffnet das Mailprogramm
+
+  // Impressum & Datenschutz als Fenster
+  document.querySelectorAll('[data-dialog]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById(a.dataset.dialog).showModal();
+  }));
+  // Anfrage: per WhatsApp oder E-Mail
   document.getElementById('anfrage').addEventListener('submit', e => {
     e.preventDefault();
     const f = new FormData(e.target);
     const body = `Name: ${f.get('name')}\nTelefon: ${f.get('tel')}\nE-Mail: ${f.get('email')}\nZiel: ${f.get('ziel')}\nZeit: ${f.get('zeit')}\n\n${f.get('msg')}`;
-    location.href = `mailto:jan.oesterreicher@gmail.com?subject=${encodeURIComponent('Anfrage Probetraining')}&body=${encodeURIComponent(body)}`;
+    if (e.submitter && e.submitter.dataset.via === 'wa') {
+      window.open(`https://wa.me/436508550313?text=${encodeURIComponent('Hallo Jan, ich interessiere mich für ein Probetraining.\n\n' + body)}`, '_blank', 'noopener');
+    } else {
+      location.href = `mailto:jan.oesterreicher@gmail.com?subject=${encodeURIComponent('Anfrage Probetraining')}&body=${encodeURIComponent(body)}`;
+    }
   });
 </script>
+
+<dialog class="legal" id="impressum">
+  <h3>Impressum</h3>
+  <p>Jan Österreicher<br>Personal Training<br>Wollzeile 24, 1010 Wien</p>
+  <h4>Kontakt</h4>
+  <p>Telefon: +43 650 855 0313<br>E-Mail: jan.oesterreicher@gmail.com</p>
+  <h4>Unternehmensgegenstand</h4>
+  <p>Personal Training und Fitnesstraining</p>
+  <h4>Gewerbe &amp; Behörde</h4>
+  <p>Wird vor dem Start ergänzt (Gewerbeberechtigung, zuständige Bezirkshauptmannschaft bzw. Magistrat, Kammerzugehörigkeit).</p>
+  <form method="dialog"><button>Schließen</button></form>
+</dialog>
+<dialog class="legal" id="datenschutz">
+  <h3>Datenschutz</h3>
+  <p>Diese Seite setzt keine Cookies und verwendet kein Tracking.</p>
+  <h4>Kontaktanfragen</h4>
+  <p>Wenn du das Formular nutzt, öffnet sich dein E-Mail-Programm oder WhatsApp. Deine Angaben werden nur verwendet, um deine Anfrage zu beantworten, und nicht an Dritte weitergegeben.</p>
+  <h4>Schriftarten</h4>
+  <p>Für die Darstellung werden Schriftarten von Google Fonts geladen. Dabei wird deine IP-Adresse an Google übermittelt.</p>
+  <h4>Deine Rechte</h4>
+  <p>Du kannst jederzeit Auskunft, Berichtigung oder Löschung deiner Daten verlangen: jan.oesterreicher@gmail.com</p>
+  <form method="dialog"><button>Schließen</button></form>
+</dialog>
 </body>
 </html>
