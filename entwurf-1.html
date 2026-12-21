@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Österreicher – Personal Training Wien 1010</title>
+<meta name="claude:search" content="Entwurf einer Portfolio-Webseite für einen Personal Trainer in Wien. Zeigt Leistungen wie Kraftaufbau, Fitness und Ernährungscoaching, einen Über-mich-Bereich, Preise und ein Anfrageformular für ein Probetraining. Dunkles Design mit großen Fotos und Großbuchstaben, ähnlich einer Fitness-Landingpage.">
+<meta name="description" content="Personal Training im 1. Bezirk in Wien. Kraftaufbau, Fitness und Ernährungscoaching mit sportwissenschaftlichem Hintergrund.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a; --bg-2:#141414; --line:rgba(255,255,255,.12);
+    --text:#f4f2ee; --muted:rgba(244,242,238,.6);
+    --accent:#9cc9ff; --radius:22px;
+    --head:"Inter Tight", system-ui, sans-serif;
+    --body:"Inter", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+  .eyebrow{font-family:var(--head);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  h1,h2,h3{font-family:var(--head);font-weight:600;line-height:.95;letter-spacing:-.03em;text-transform:uppercase}
+  h2{font-size:clamp(38px,6vw,76px)}
+  h3{font-size:24px;letter-spacing:-.02em}
+  .accent{color:var(--accent)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:14px;border-radius:999px;font-family:var(--head);font-weight:500;font-size:15px;padding:8px 8px 8px 22px;transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn .arrow{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+  .btn-dark{background:#111;color:#fff;border:1px solid var(--line)}
+  .btn-dark .arrow{background:#fff;color:#111}
+  .btn-accent{background:var(--accent);color:#111}
+  .btn-accent .arrow{background:#111;color:#fff}
+  .btn-light{background:#fff;color:#111;padding:16px 24px}
+
+  /* nav */
+  .nav{position:fixed;top:16px;left:0;right:0;z-index:50}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:rgba(10,10,10,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px}
+  .logo{font-family:var(--head);font-weight:700;letter-spacing:-.02em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+  .logo-mark{width:26px;height:26px;background:var(--accent);border-radius:7px;display:grid;place-items:center;color:#111;font-size:13px;font-weight:700}
+  .nav ul{display:flex;gap:28px;list-style:none;font-size:14px}
+  .nav ul a{color:var(--muted);transition:color .2s}
+  .nav ul a:hover{color:#fff}
+  .nav .btn{padding:6px 6px 6px 18px;font-size:14px}
+  .nav .btn .arrow{width:34px;height:34px}
+
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:url(img/hero-sled.jpg) center 35%/cover no-repeat}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.35) 0%,rgba(10,10,10,.1) 40%,rgba(10,10,10,.95) 100%)}
+  .hero .wrap{position:relative;padding:140px 0 56px}
+  .hero h1{font-size:clamp(56px,11.5vw,168px);line-height:.86}
+  .hero h1 .line2{display:block;padding-left:clamp(0px,12vw,180px)}
+  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:40px;flex-wrap:wrap}
+  .hero-lead{max-width:340px;font-family:var(--head);text-transform:uppercase;font-size:14px;line-height:1.35;letter-spacing:.01em}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-meta{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:10px;background:rgba(20,20,20,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:13px;color:var(--muted)}
+  .chip b{color:var(--text);font-family:var(--head);font-weight:600;font-size:15px;display:block}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+
+  section{padding:120px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+  .sec-head p{max-width:460px;font-size:19px;line-height:1.45;color:var(--muted)}
+  .sec-head p strong{color:var(--text);font-weight:500}
+  .label-row{display:flex;justify-content:space-between;margin-bottom:28px}
+
+  /* leistungen */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;isolation:isolate}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+  .card:hover img{transform:scale(1.04)}
+  .card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.05) 35%,rgba(0,0,0,.88))}
+  .tag{align-self:flex-start;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:12px;backdrop-filter:blur(6px)}
+  .card h3{font-size:30px;margin-bottom:10px}
+  .card p{color:rgba(255,255,255,.75);font-size:15px;max-width:330px}
+  .card ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+  .card li{font-size:12px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 10px}
+  .card:nth-child(2){margin-top:60px}
+
+  /* ablauf */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .step{padding:32px 32px 8px 0}
+  .step + .step{padding-left:32px;border-left:1px solid var(--line)}
+  .step .num{font-family:var(--head);font-size:14px;color:var(--accent);margin-bottom:48px}
+  .step h3{margin-bottom:12px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* über mich */
+  .about{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+  .about-img{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5}
+  .about-img img{width:100%;height:100%;object-fit:cover}
+  .about h2{margin-bottom:28px}
+  .about p{color:var(--muted);font-size:17px;margin-bottom:16px;max-width:560px}
+  .about p strong{color:var(--text);font-weight:500}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+  .fact{border:1px solid var(--line);border-radius:16px;padding:18px}
+  .fact b{display:block;font-family:var(--head);font-size:28px;font-weight:600;letter-spacing:-.02em}
+  .fact span{font-size:13px;color:var(--muted)}
+
+  /* quote band */
+  .band{position:relative;padding:0;height:min(80vh,720px);overflow:hidden;display:grid;place-items:center;text-align:center}
+  .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+  .band::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+  .band blockquote{position:relative;z-index:1;font-family:var(--head);font-size:clamp(28px,4vw,52px);font-weight:500;letter-spacing:-.02em;line-height:1.1;max-width:900px;padding:0 20px}
+  .band cite{display:block;margin-top:20px;font-style:normal;font-size:12px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase}
+
+  /* preise */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .price{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+  .price.featured{background:var(--accent);color:#111;border-color:var(--accent)}
+  .price.featured .p-note,.price.featured li{color:rgba(0,0,0,.7)}
+  .price.featured li::before{background:#111}
+  .price h3{font-size:20px;margin-bottom:28px}
+  .amount{font-family:var(--head);font-size:64px;font-weight:600;letter-spacing:-.04em;line-height:1}
+  .amount small{font-size:18px;font-weight:500;letter-spacing:0}
+  .p-note{font-size:13px;color:var(--muted);margin:8px 0 28px}
+  .price ul{list-style:none;display:grid;gap:10px;margin-bottom:32px;flex:1}
+  .price li{font-size:15px;color:var(--muted);display:flex;gap:10px;align-items:baseline}
+  .price li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(-2px)}
+  .price .btn{align-self:flex-start}
+  .price-foot{margin-top:20px;font-size:13px;color:var(--muted)}
+
+  /* kontakt */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .contact-info{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+  .contact-info h2{font-size:clamp(38px,5vw,64px)}
+  .info-list{display:grid;gap:22px}
+  .info-list div span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+  .info-list div a,.info-list div p{font-family:var(--head);font-size:20px}
+  .info-list a:hover{color:var(--accent)}
+  form{background:#fff;color:#111;border-radius:var(--radius);padding:36px;display:grid;gap:16px;align-content:start}
+  form h3{font-size:22px;margin-bottom:4px}
+  form .sub{font-size:14px;color:#666;margin-bottom:8px}
+  label{font-size:13px;font-weight:500;display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:15px;border:1px solid #ddd;border-radius:12px;padding:13px 14px;background:#fafafa;color:#111;width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  textarea{min-height:100px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  form .btn{justify-self:start;border:0;cursor:pointer;margin-top:6px}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer nav{display:flex;gap:20px}
+  footer a:hover{color:#fff}
+  .huge{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:-.05em;font-size:clamp(44px,10.5vw,170px);line-height:.8;color:#151515;text-align:center;padding-top:60px;user-select:none;overflow:hidden;white-space:nowrap}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+  @media (max-width:960px){
+    .nav ul{display:none}
+    .cards,.prices,.steps{grid-template-columns:1fr}
+    .card{min-height:440px}
+    .card:nth-child(2){margin-top:0}
+    .step + .step{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+    .step .num{margin-bottom:20px}
+    .about,.contact{grid-template-columns:1fr;gap:32px}
+    section{padding:88px 0}
+  }
+  @media (max-width:520px){
+    .row2{grid-template-columns:1fr}
+    .hero-lead{font-size:13px}
+    .nav .btn span.t{display:none}
+    .nav .btn{padding:4px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="logo-mark">J</span>Jan Österreicher</a>
+    <ul>
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#preise">Preise</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a href="#termin" class="btn btn-accent"><span class="t">Termin vereinbaren</span><span class="arrow">→</span></a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="hero-bg" role="img" aria-label="Athlet beim Schlittenschieben im Studio"></div>
+  <div class="wrap">
+    <p class="eyebrow" style="margin-bottom:22px">Personal Training · Wien 1010</p>
+    <h1>Stärker<br><span class="line2">als <span class="accent">gestern</span></span></h1>
+    <div class="hero-row">
+      <p class="hero-lead">1:1 Training mit sportwissenschaftlichem Plan.<br>Kraft, Fitness und Ernährung,<br>mitten im 1. Bezirk.</p>
+      <div class="hero-cta">
+        <a href="#termin" class="btn btn-dark">Gratis Probetraining<span class="arrow">→</span></a>
+        <a href="#leistungen" class="btn btn-light">Leistungen ansehen</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="chip"><span class="dot"></span><div><b>Sportwissenschaftler</b>Bachelor of Science</div></div>
+      <div class="chip"><span class="dot"></span><div><b>1. Bezirk</b>Studio in der Innenstadt</div></div>
+      <div class="chip"><span class="dot"></span><div><b>Erstes Training gratis</b>Unverbindlich kennenlernen</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<section>
+  <div class="wrap">
+    <div class="label-row"><span class="eyebrow">/ Ansatz</span><span class="eyebrow">Evidenzbasiert</span></div>
+    <div class="sec-head reveal">
+      <h2>Training mit Plan<br><span class="accent">→</span> nicht nach Gefühl</h2>
+      <p>Kein Standardprogramm, sondern <strong>ein Plan, der zu deinem Körper, Alltag und Ziel passt</strong>. Jede Einheit baut auf der letzten auf, und Fortschritt wird gemessen, nicht geraten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEISTUNGEN ============ -->
+<section id="leistungen" style="padding-top:0">
+  <div class="wrap">
+    <div class="label-row"><span class="eyebrow">/ Leistungen</span><span class="eyebrow">01 — 03</span></div>
+    <div class="cards">
+      <article class="card reveal">
+        <img src="img/rings-coach.jpg" alt="Trainer betreut Kunden an den Turnringen" loading="lazy">
+        <span class="tag">01 · Personal Training</span>
+        <div>
+          <h3>Fitness &amp; Gesundheit</h3>
+          <p>Ganzkörpertraining für mehr Energie, bessere Haltung und einen Körper, der im Alltag mitspielt.</p>
+          <ul><li>Einsteiger:innen</li><li>Rücken &amp; Haltung</li><li>Ausdauer</li></ul>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="img/kettlebell.jpg" alt="Athlet beim Kettlebell-Training" loading="lazy">
+        <span class="tag">02 · Kraft</span>
+        <div>
+          <h3>Kraftaufbau</h3>
+          <p>Strukturierter Muskel- und Kraftaufbau mit sauberer Technik und Progression, die du messen kannst.</p>
+          <ul><li>Grundübungen</li><li>Hypertrophie</li><li>Technik-Coaching</li></ul>
+        </div>
+      </article>
+      <article class="card reveal">
+        <img src="img/dark-motion.jpg" alt="Athlet in Bewegung, dunkle Stimmung" loading="lazy">
+        <span class="tag">03 · Ernährung</span>
+        <div>
+          <h3>Ernährungs&shy;coaching</h3>
+          <p>Alltagstaugliche Ernährung, die dein Training unterstützt. Ohne Verbote, ohne Crash-Diät.</p>
+          <ul><li>Fettabbau</li><li>Muskelaufbau</li><li>Gewohnheiten</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABLAUF ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>So starten wir</h2>
+      <p>Drei Schritte vom ersten Gespräch bis zum ersten echten Fortschritt.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="num">01</div><h3>Kennenlernen</h3><p>Kostenloses Erstgespräch und Probetraining. Wir klären Ziele, Vorgeschichte und was realistisch ist.</p></div>
+      <div class="step"><div class="num">02</div><h3>Analyse &amp; Plan</h3><p>Bewegungs-Check und Kraftwerte als Ausgangspunkt. Daraus entsteht dein individueller Trainingsplan.</p></div>
+      <div class="step"><div class="num">03</div><h3>Training</h3><p>1:1 Einheiten im Studio, regelmäßige Re-Tests und Anpassungen, damit es weiter vorangeht.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÜBER MICH ============ -->
+<section id="ueber-mich" style="padding-top:40px">
+  <div class="wrap about">
+    <div class="about-img reveal"><img src="img/jan.jpg" alt="Porträt von Jan Österreicher im Studio" loading="lazy"></div>
+    <div class="reveal">
+      <p class="eyebrow" style="margin-bottom:20px">/ Über mich</p>
+      <h2>Hi, ich bin <span class="accent">Jan</span></h2>
+      <p><strong>Ich bin 23, habe meinen Bachelor in Sportwissenschaften gemacht und arbeite als Personal Trainer im 1. Bezirk.</strong> Mein Fokus: Menschen stärker, fitter und selbstbewusster machen, mit Training, das auf Wissen basiert und trotzdem Spaß macht.</p>
+      <p>[Platz für deine eigene Geschichte: Warum du Trainer geworden bist, welcher Sport dich geprägt hat, mit wem du am liebsten arbeitest.]</p>
+      <div class="facts">
+        <div class="fact"><b>BSc</b><span>Sportwissenschaften</span></div>
+        <div class="fact"><b>1:1</b><span>Persönliche Betreuung</span></div>
+        <div class="fact"><b>1010</b><span>Training in der Innenstadt</span></div>
+        <div class="fact"><b>DE / EN</b><span>Training auf Deutsch &amp; Englisch</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUOTE BAND ============ -->
+<section class="band">
+  <img src="img/hero-sled.jpg" alt="" loading="lazy">
+  <blockquote class="reveal">„Platz für ein Kund:innen-Zitat: was sich durch das Training verändert hat.“<cite>— Name, Kundin seit 2025</cite></blockquote>
+</section>
+
+<!-- ============ PREISE ============ -->
+<section id="preise">
+  <div class="wrap">
+    <div class="label-row"><span class="eyebrow">/ Preise</span><span class="eyebrow">Transparent</span></div>
+    <div class="sec-head reveal">
+      <h2>Investition<br>in dich</h2>
+      <p>Eine Einheit dauert 60 Minuten. Pakete sind 6 Monate gültig. <strong>Das erste Training ist immer kostenlos.</strong></p>
+    </div>
+    <div class="prices">
+      <div class="price reveal">
+        <h3>Einzeleinheit</h3>
+        <div class="amount">85 <small>€</small></div>
+        <p class="p-note">pro Einheit · 60 Min.</p>
+        <ul><li>1:1 Personal Training</li><li>Individueller Trainingsplan</li><li>Flexibel buchbar</li></ul>
+        <a href="#termin" class="btn btn-dark">Anfragen<span class="arrow">→</span></a>
+      </div>
+      <div class="price featured reveal">
+        <h3>10er-Paket</h3>
+        <div class="amount">750 <small>€</small></div>
+        <p class="p-note">75 € pro Einheit · beliebteste Wahl</p>
+        <ul><li>10 × 1:1 Personal Training</li><li>Analyse &amp; Re-Tests</li><li>Trainingsplan für zuhause</li><li>Support per WhatsApp</li></ul>
+        <a href="#termin" class="btn btn-dark">Paket anfragen<span class="arrow">→</span></a>
+      </div>
+      <div class="price reveal">
+        <h3>Ernährungscoaching</h3>
+        <div class="amount">149 <small>€</small></div>
+        <p class="p-note">einmalig · als Add-on zum Training</p>
+        <ul><li>Analyse deiner Ernährung</li><li>Alltagstaugliche Empfehlungen</li><li>2 Check-ins nach 4 und 8 Wochen</li></ul>
+        <a href="#termin" class="btn btn-dark">Anfragen<span class="arrow">→</span></a>
+      </div>
+    </div>
+    <p class="price-foot">Alle Preise inkl. USt. Duo-Training (2 Personen) auf Anfrage. [Beispielpreise, bitte anpassen.]</p>
+  </div>
+</section>
+
+<!-- ============ TERMIN / KONTAKT ============ -->
+<section id="kontakt" style="padding-top:0">
+  <div class="wrap contact" id="termin">
+    <div class="contact-info reveal">
+      <div>
+        <p class="eyebrow" style="margin-bottom:20px">/ Termin vereinbaren</p>
+        <h2>Lass uns<br><span class="accent">starten</span></h2>
+      </div>
+      <div class="info-list">
+        <div><span>Studio</span><a href="https://maps.google.com/?q=Wollzeile+24,+1010+Wien" target="_blank" rel="noopener">Wollzeile 24, 1010 Wien</a></div>
+        <div><span>Telefon / WhatsApp</span><a href="tel:+436508550313">+43 650 855 0313</a></div>
+        <div><span>E-Mail</span><a href="mailto:jan.oesterreicher@gmail.com">jan.oesterreicher@gmail.com</a></div>
+        <div><span>Instagram</span><a href="https://instagram.com/" target="_blank" rel="noopener">@jan.training</a></div>
+      </div>
+    </div>
+    <form id="anfrage" class="reveal">
+      <h3>Gratis Probetraining anfragen</h3>
+      <p class="sub">Ich melde mich innerhalb von 24 Stunden bei dir.</p>
+      <div class="row2">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>E-Mail<input name="email" type="email" required autocomplete="email"></label>
+      <div class="row2">
+        <label>Dein Ziel
+          <select name="ziel">
+            <option>Kraftaufbau</option><option>Fitter &amp; gesünder werden</option>
+            <option>Abnehmen / Ernährung</option><option>Weiß ich noch nicht</option>
+          </select>
+        </label>
+        <label>Bevorzugte Zeit
+          <select name="zeit">
+            <option>Morgens (6–9 Uhr)</option><option>Mittags</option><option>Abends (17–21 Uhr)</option><option>Flexibel</option>
+          </select>
+        </label>
+      </div>
+      <label>Nachricht (optional)<textarea name="msg" placeholder="Erzähl mir kurz, wo du gerade stehst."></textarea></label>
+      <button type="submit" class="btn btn-accent">Anfrage senden<span class="arrow">→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="huge" aria-hidden="true">Jan Österreicher</div>
+  <div class="wrap" style="margin-top:32px">
+    <span>© 2026 Jan Österreicher · Personal Training Wien</span>
+    <nav><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#top">Nach oben ↑</a></nav>
+  </div>
+</footer>
+
+<script>
+  // Scroll-Reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // MVP: Anfrage öffnet das Mailprogramm (später durch Buchungstool / Formular-Service ersetzen)
+  document.getElementById('anfrage').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = `Name: ${f.get('name')}\nTelefon: ${f.get('tel')}\nE-Mail: ${f.get('email')}\nZiel: ${f.get('ziel')}\nZeit: ${f.get('zeit')}\n\n${f.get('msg')}`;
+    location.href = `mailto:jan.oesterreicher@gmail.com?subject=${encodeURIComponent('Anfrage Probetraining')}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>
